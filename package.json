@@ -2,12 +2,10 @@
   "name": "zimgro",
   "version": "0.1.0",
   "private": true,
-  "homepage": "https://zimgroconsultancy-maker.github.io/zimgro",
+  "homepage": "https://zimgroconsultancy-maker.github.io/zimgro-website",
   "scripts": {
     "dev": "next dev",
     "build": "next build",
-    "export": "next export",
-    "predeploy": "npm run build && npm run export",
     "deploy": "gh-pages -d out"
   },
   "dependencies": {

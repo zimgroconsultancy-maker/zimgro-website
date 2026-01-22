@@ -13,7 +13,6 @@ const galleryItems = [
   {
     type: "video",
     src: "fk1.mp4",
-    thumbnail: "fk1-thumb.jpeg",  // <- add this
     alt: "",
     span: ""
   },
@@ -32,7 +31,6 @@ const galleryItems = [
   {
     type: "video",
     src: "fk3.mp4",
-    thumbnail: "fk3-thumb.jpeg",  // <- add this
     alt: "",
     span: ""
   },
@@ -69,7 +67,7 @@ export function Gallery() {
             Life at Zimgro
           </h2>
           <p className="text-lg text-muted-foreground">
-            Explore our vibrant learning community through photos and videos of classes, 
+            Explore our vibrant learning community through photos and videos of classes,
             events, and student experiences.
           </p>
         </div>
@@ -82,33 +80,35 @@ export function Gallery() {
               className={`relative overflow-hidden rounded-2xl ${item.span} group cursor-pointer`}
             >
               <div className="aspect-square lg:aspect-auto lg:h-full min-h-[200px]">
-                {/* eslint-disable-next-line @next/next/no-img-element */}
-                <img
-                  src={item.type === "video" ? item.thumbnail : item.src}
-                  alt={item.alt}
-                  className="w-full h-full object-cover transition-all duration-700 group-hover:scale-110"
-                />
-                
+                {item.type === "image" ? (
+                  // Image
+                  // eslint-disable-next-line @next/next/no-img-element
+                  <img
+                    src={item.src}
+                    alt={item.alt}
+                    className="w-full h-full object-cover transition-all duration-700 group-hover:scale-110"
+                  />
+                ) : (
+                  // Video placeholder with play button
+                  <div className="w-full h-full bg-black flex items-center justify-center">
+                    <button
+                      type="button"
+                      onClick={() => setSelectedVideo(item.src)}
+                      className="w-16 h-16 bg-gold rounded-full flex items-center justify-center shadow-lg group-hover:scale-110 transition-transform duration-500"
+                      aria-label={`Play ${item.alt}`}
+                    >
+                      <Play className="h-6 w-6 text-gold-foreground ml-1" />
+                    </button>
+                  </div>
+                )}
+
                 {/* Overlay */}
                 <div className="absolute inset-0 bg-foreground/0 group-hover:bg-foreground/60 transition-all duration-500" />
-                
+
                 {/* Caption */}
                 <div className="absolute bottom-0 left-0 right-0 p-4 translate-y-full group-hover:translate-y-0 transition-transform duration-500">
                   <p className="text-card text-sm font-medium">{item.alt}</p>
                 </div>
-                
-                {item.type === "video" && (
-                  <button
-                    type="button"
-                    onClick={() => setSelectedVideo(item.src)}
-                    className="absolute inset-0 flex items-center justify-center"
-                    aria-label={`Play ${item.alt}`}
-                  >
-                    <div className="w-16 h-16 bg-gold rounded-full flex items-center justify-center shadow-lg group-hover:scale-110 transition-transform duration-500">
-                      <Play className="h-6 w-6 text-gold-foreground ml-1" />
-                    </div>
-                  </button>
-                )}
               </div>
             </div>
           ))}
@@ -117,7 +117,7 @@ export function Gallery() {
 
       {/* Video Modal */}
       {selectedVideo && (
-        <div 
+        <div
           className="fixed inset-0 z-50 bg-foreground/95 backdrop-blur-sm flex items-center justify-center p-4"
           onClick={() => setSelectedVideo(null)}
         >
@@ -129,15 +129,14 @@ export function Gallery() {
           >
             <X className="h-8 w-8" />
           </button>
-          <div 
+          <div
             className="w-full max-w-5xl aspect-video"
             onClick={(e) => e.stopPropagation()}
           >
-            <iframe
+            <video
               src={selectedVideo}
-              title="Video player"
+              controls
               className="w-full h-full rounded-2xl shadow-2xl"
-              allowFullScreen
             />
           </div>
         </div>

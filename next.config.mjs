@@ -1,10 +1,8 @@
 /** @type {import('next').NextConfig} */
 const nextConfig = {
-  output: "export",
-  basePath: "/zimgro",
-  assetPrefix: "/zimgro/",  // <-- important trailing slash
-  images: { unoptimized: true },
-  trailingSlash: true
+  output: 'export', // required for static export
+  basePath: '/zimgro-website',
+  trailingSlash: true,
 };
 
 export default nextConfig;
