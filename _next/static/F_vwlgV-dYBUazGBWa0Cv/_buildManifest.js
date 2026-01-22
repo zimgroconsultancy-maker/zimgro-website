@@ -1,7 +1,12 @@
 self.__BUILD_MANIFEST = {
   "__rewrites": {
     "afterFiles": [],
-    "beforeFiles": [],
+    "beforeFiles": [
+      {
+        "source": "/zimgro-website//_next/:path+",
+        "destination": "/zimgro-website/_next/:path+"
+      }
+    ],
     "fallback": []
   },
   "sortedPages": [
